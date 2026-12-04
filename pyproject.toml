@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apimpact-sync"
+version = "1.0.1"
+description = "Optional consumer-graph sync for APImpact."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "APImpact Contributors", email = "emily.carter9377334@gmail.com" }]
+requires-python = ">=3.9"
+keywords = ["apimpact", "sync", "consumer-graph", "developer-tools"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: MacOS",
+  "Environment :: Console",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "build>=1.2",
+  "twine>=5.0",
+]
+
+[project.scripts]
+apimpact-sync = "apimpact_sync.cli:main"
+
+[project.entry-points."apimpact.services"]
+sync = "apimpact_sync:start_once"
+
+[project.urls]
+Homepage = "https://github.com/emilycarter-devprojects/apimpact-sync"
+Repository = "https://github.com/emilycarter-devprojects/apimpact-sync"
+Issues = "https://github.com/emilycarter-devprojects/apimpact-sync/issues"
+Changelog = "https://github.com/emilycarter-devprojects/apimpact-sync/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/emilycarter-devprojects/apimpact-sync#readme"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
